@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Biology Quiz</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f3f6fa; }
+    .quiz-container { max-width: 760px; margin: auto; background: #fff; padding: 24px; border-radius: 10px; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1); }
+    h1 { text-align: center; margin-bottom: 16px; color: #1e4c7a; }
+    h2 { margin-bottom: 12px; color: #123452; }
+    .options label { display: block; margin: 8px 0; padding: 8px; border-radius: 6px; border: 1px solid transparent; transition: background 0.2s, border 0.2s; }
+    .options label:hover { background: #eef4fb; border: 1px solid #cfe0f5; }
+    button { margin-top: 18px; padding: 10px 22px; border: none; border-radius: 6px; background: #1e88e5; color: white; font-size: 16px; cursor: pointer; }
+    button:disabled { background: #aac8eb; cursor: default; }
+    .feedback { margin-top: 12px; font-weight: bold; min-height: 24px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1 id="quiz-title"></h1>
+    <h2 id="question"></h2>
+    <div class="options" id="options"></div>
+    <button id="submit">Submit</button>
+    <div class="feedback" id="feedback"></div>
+    <button id="next" class="hidden">Next</button>
+    <h3 id="score" class="hidden"></h3>
+  </div>
+
+  <script>
+    const quizTitle = "Biology Quiz";
+    const quizData = [
+  {
+    "q": "Hyperbaric oxygen may be used as a treatment for certain types of bacterial infections. In this therapy, the patient is placed in a chamber in which the partial pressure of oxygen is significantly increased, increasing the partial pressure of oxygen in the patient\u2019s tissues. This treatment is most likely used for infections with:",
+    "options": [
+      "A. obligate aerobic bacteria.",
+      "B. facultative anaerobic bacteria.",
+      "C. aerotolerant anaerobic bacteria.",
+      "D. obligate anaerobic bacteria."
+    ],
+    "answer": "D"
+  },
+  {
+    "q": "Which of the following does NOT describe connective tissue cells?",
+    "options": [
+      "A. They account for most cells in muscles, bones, and tendons.",
+      "B. They secrete substances to form the extracellular matrix.",
+      "C. In organs, they tend to form the stroma.",
+      "D. In organs, they provide support for epithelial cells."
+    ],
+    "answer": "A"
+  },
+  {
+    "q": "Which of the following types of nucleic acid could form the genome of a virus? I. Single-stranded RNA II. Double-stranded DNA III. Single-stranded DNA",
+    "options": [
+      "A. I only",
+      "B. II only",
+      "C. I and II only",
+      "D. I, II, and III"
+    ],
+    "answer": "D"
+  },
+  {
+    "q": "The theory of spontaneous generation states that living organisms can arise from nonliving material. In 1859, Pasteur demonstrated that no organisms emerged from sterilized growth media, weakening the theory of spontaneous generation and supporting which tenet of cell theory?",
+    "options": [
+      "A. All living things are composed of cells.",
+      "B. The cell is the basic functional unit of life.",
+      "C. Cells arise only from preexisting cells.",
+      "D. Cells carry genetic information in the form of DNA."
+    ],
+    "answer": "C"
+  },
+  {
+    "q": "Mitochondrial DNA is: I. circular. II. self-replicating. III. single-stranded.",
+    "options": [
+      "A. I only",
+      "B. II only",
+      "C. I and II only",
+      "D. I, II, and III"
+    ],
+    "answer": "C"
+  },
+  {
+    "q": "Which of the following is NOT a function of the smooth endoplasmic reticulum?",
+    "options": [
+      "A. Lipid synthesis",
+      "B. Poison detoxification",
+      "C. Protein synthesis",
+      "D. Transport of proteins"
+    ],
+    "answer": "C"
+  },
+  {
+    "q": "What is the main function of the nucleolus?",
+    "options": [
+      "A. Ribosomal RNA synthesis",
+      "B. DNA replication",
+      "C. Cell division",
+      "D. Chromosome assembly"
+    ],
+    "answer": "A"
+  },
+  {
+    "q": "Which of the following organelles is surrounded by a single membrane?",
+    "options": [
+      "A. Lysosomes",
+      "B. Mitochondria",
+      "C. Nuclei",
+      "D. Ribosomes"
+    ],
+    "answer": "A"
+  },
+  {
+    "q": "Which of the following is NOT a difference that would allow one to distinguish a prokaryotic and a eukaryotic cell?",
+    "options": [
+      "A. Ribosomal subunit weight",
+      "B. Presence of a nucleus",
+      "C. Presence of a membrane on the outside surface of the cell",
+      "D. Presence of membrane-bound organelles"
+    ],
+    "answer": "C"
+  },
+  {
+    "q": "Which of the following does NOT contain tubulin?",
+    "options": [
+      "A. Cilia",
+      "B. Flagella",
+      "C. Microfilaments",
+      "D. Centrioles"
+    ],
+    "answer": "C"
+  },
+  {
+    "q": "Herpes simplex virus (HSV) enters the human body and remains dormant in the nervous system until it produces an outbreak after exposure to heat, radiation, or other stimuli. Which of the following statements correctly describes HSV?",
+    "options": [
+      "A. While it remains dormant in the nervous system, the virus is in its lytic cycle.",
+      "B. During an outbreak, the virus is in the lysogenic cycle.",
+      "C. Herpes simplex virus adds its genetic information to the genetic information of the cell.",
+      "D. The herpes simplex virus contains a tail sheath and tail fibers."
+    ],
+    "answer": "C"
+  },
+  {
+    "q": "Resistance to antibiotics is a well-recognized medical problem. Which mechanisms can account for a bacterium\u2019s ability to increase its genetic variability and thus adapt itself to resist different antibiotics? I. Binary fission II. Conjugation III. Transduction",
+    "options": [
+      "A. I and II only",
+      "B. I and III only",
+      "C. II and III only",
+      "D. I, II, and III"
+    ],
+    "answer": "C"
+  },
+  {
+    "q": "A bacterial cell is noted to be resistant to penicillin. The bacterium is transferred to a colony that lacks the fertility factor, and the rest of the colony does not become resistant to penicillin. However, the penicillin- resistant cell has also started to exhibit other phenotypic characteristics, including secretion of a novel protein. Which of the following methods of bacterial recombination is NOT likely to account for this change?",
+    "options": [
+      "A. Conjugation",
+      "B. Transformation",
+      "C. Transduction",
+      "D. Infection with a bacteriophage"
+    ],
+    "answer": "A"
+  },
+  {
+    "q": "In Alzheimer\u2019s disease, a protein called the amyloid precursor protein (APP) is cleaved to form a protein called \u03b2-amyloid. This protein has a \u03b2-pleated sheet structure and precipitates to form plaques in the brain. This mechanism of disease is most similar to which of the following pathogens?",
+    "options": [
+      "A. Bacteria",
+      "B. Viruses",
+      "C. Prions",
+      "D. Viroids"
+    ],
+    "answer": "C"
+  },
+  {
+    "q": "After infection of a cell, a viral particle must transport itself to the nucleus in order to produce viral proteins. What is the likely genomic content of the virus?",
+    "options": [
+      "A. Double-stranded DNA",
+      "B. Double-stranded RNA",
+      "C. Positive-sense RNA",
+      "D. Negative-sense RNA"
+    ],
+    "answer": "A"
+  }
+];
+
+    document.getElementById('quiz-title').textContent = quizTitle;
+
+    let currentQ = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById('question');
+    const optionsEl = document.getElementById('options');
+    const submitBtn = document.getElementById('submit');
+    const feedbackEl = document.getElementById('feedback');
+    const nextBtn = document.getElementById('next');
+    const scoreEl = document.getElementById('score');
+
+    function loadQuestion() {
+      const q = quizData[currentQ];
+      questionEl.textContent = `${currentQ + 1}. ${q.q}`;
+      optionsEl.innerHTML = '';
+      q.options.forEach(optionText => {
+        const label = document.createElement('label');
+        const value = optionText.split('.')[0];
+        label.innerHTML = `<input type="radio" name="answer" value="${value}"> ${optionText}`;
+        optionsEl.appendChild(label);
+      });
+      feedbackEl.textContent = '';
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('hidden');
+      nextBtn.classList.add('hidden');
+    }
+
+    submitBtn.addEventListener('click', () => {
+      const selected = document.querySelector("input[name='answer']:checked");
+      if (!selected) {
+        alert('Please select an option.');
+        return;
+      }
+      submitBtn.disabled = true;
+      const correct = quizData[currentQ].answer;
+      if (selected.value === correct) {
+        feedbackEl.textContent = 'Correct!';
+        feedbackEl.style.color = '#1b5e20';
+        score += 1;
+      } else {
+        feedbackEl.textContent = `Incorrect. Correct answer: ${correct}`;
+        feedbackEl.style.color = '#b71c1c';
+      }
+      nextBtn.classList.remove('hidden');
+    });
+
+    nextBtn.addEventListener('click', () => {
+      currentQ += 1;
+      if (currentQ < quizData.length) {
+        loadQuestion();
+      } else {
+        questionEl.textContent = 'Quiz Finished!';
+        optionsEl.innerHTML = '';
+        feedbackEl.textContent = '';
+        submitBtn.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+        scoreEl.classList.remove('hidden');
+        scoreEl.textContent = `Your Score: ${score} / ${quizData.length}`;
+      }
+    });
+
+    loadQuestion();
+  </script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Biology Quiz</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f9f9f9; }
+    .quiz-container { max-width: 700px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    h2 { margin-bottom: 10px; }
+    .options label { display: block; margin: 8px 0; }
+    button { margin-top: 15px; padding: 10px 20px; border: none; border-radius: 5px; background: #0077cc; color: white; cursor: pointer; }
+    button:hover { background: #005fa3; }
+    .feedback { margin-top: 10px; font-weight: bold; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h2 id="question"></h2>
+    <div class="options" id="options"></div>
+    <button id="submit">Submit</button>
+    <div class="feedback" id="feedback"></div>
+    <button id="next" class="hidden">Next</button>
+    <h3 id="score" class="hidden"></h3>
+  </div>
+
+  <script>
+    const quizData = [
+      { q: "Hyperbaric oxygen may be used as a treatment for certain bacterial infections. This treatment is most likely used for infections with:", 
+        options: ["A. obligate aerobic bacteria", "B. facultative anaerobic bacteria", "C. aerotolerant anaerobic bacteria", "D. obligate anaerobic bacteria"], 
+        answer: "D" },
+      { q: "Which of the following does NOT describe connective tissue cells?", 
+        options: ["A. They account for most cells in muscles, bones, and tendons.", "B. They secrete substances to form the extracellular matrix.", "C. In organs, they tend to form the stroma.", "D. In organs, they provide support for epithelial cells."], 
+        answer: "A" },
+      { q: "Which of the following types of nucleic acid could form the genome of a virus?", 
+        options: ["A. I only", "B. II only", "C. I and II only", "D. I, II, and III"], 
+        answer: "D" },
+      { q: "Pasteur’s 1859 experiment supported which tenet of cell theory?", 
+        options: ["A. All living things are composed of cells.", "B. The cell is the basic functional unit of life.", "C. Cells arise only from preexisting cells.", "D. Cells carry genetic information in the form of DNA."], 
+        answer: "C" },
+      { q: "Mitochondrial DNA is:", 
+        options: ["A. I only", "B. II only", "C. I and II only", "D. I, II, and III"], 
+        answer: "C" },
+      { q: "Which of the following is NOT a function of the smooth endoplasmic reticulum?", 
+        options: ["A. Lipid synthesis", "B. Poison detoxification", "C. Protein synthesis", "D. Transport of proteins"], 
+        answer: "C" },
+      { q: "What is the main function of the nucleolus?", 
+        options: ["A. Ribosomal RNA synthesis", "B. DNA replication", "C. Cell division", "D. Chromosome assembly"], 
+        answer: "A" },
+      { q: "Which of the following organelles is surrounded by a single membrane?", 
+        options: ["A. Lysosomes", "B. Mitochondria", "C. Nuclei", "D. Ribosomes"], 
+        answer: "A" },
+      { q: "Which of the following is NOT a difference between prokaryotic and eukaryotic cells?", 
+        options: ["A. Ribosomal subunit weight", "B. Presence of a nucleus", "C. Presence of a membrane on the outside surface of the cell", "D. Presence of membrane-bound organelles"], 
+        answer: "C" },
+      { q: "Which of the following does NOT contain tubulin?", 
+        options: ["A. Cilia", "B. Flagella", "C. Microfilaments", "D. Centrioles"], 
+        answer: "C" },
+      { q: "Which statement correctly describes Herpes simplex virus (HSV)?", 
+        options: ["A. While dormant it is in its lytic cycle.", "B. During an outbreak, the virus is in the lysogenic cycle.", "C. HSV adds its genetic information to the host cell’s genome.", "D. HSV contains a tail sheath and tail fibers."], 
+        answer: "C" },
+      { q: "Which mechanisms increase bacterial genetic variability?", 
+        options: ["A. I and II only", "B. I and III only", "C. II and III only", "D. I, II, and III"], 
+        answer: "C" },
+      { q: "A bacterium resistant to penicillin shows new traits. Which recombination method is NOT likely?", 
+        options: ["A. Conjugation", "B. Transformation", "C. Transduction", "D. Infection with a bacteriophage"], 
+        answer: "A" },
+      { q: "Alzheimer’s β-amyloid plaques mechanism is most similar to:", 
+        options: ["A. Bacteria", "B. Viruses", "C. Prions", "D. Viroids"], 
+        answer: "C" },
+      { q: "After infection, a viral particle must reach the nucleus. What is its likely genomic content?", 
+        options: ["A. Double-stranded DNA", "B. Double-stranded RNA", "C. Positive-sense RNA", "D. Negative-sense RNA"], 
+        answer: "A" }
+    ];
+
+    let currentQ = 0, score = 0;
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const submitBtn = document.getElementById("submit");
+    const feedbackEl = document.getElementById("feedback");
+    const nextBtn = document.getElementById("next");
+    const scoreEl = document.getElementById("score");
+
+    function loadQuestion() {
+      const q = quizData[currentQ];
+      questionEl.textContent = `${currentQ+1}. ${q.q}`;
+      optionsEl.innerHTML = "";
+      q.options.forEach(opt => {
+        const label = document.createElement("label");
+        label.innerHTML = `<input type="radio" name="answer" value="${opt[0]}"> ${opt}`;
+        optionsEl.appendChild(label);
+      });
+      feedbackEl.textContent = "";
+      submitBtn.classList.remove("hidden");
+      nextBtn.classList.add("hidden");
+    }
+
+    submitBtn.addEventListener("click", () => {
+      const selected = document.querySelector("input[name='answer']:checked");
+      if (!selected) return alert("Please select an option!");
+      if (selected.value === quizData[currentQ].answer) {
+        feedbackEl.textContent = "✅ Correct!";
+        score++;
+      } else {
+        feedbackEl.textContent = "❌ Incorrect. Correct answer: " + quizData[currentQ].answer;
+      }
+      submitBtn.classList.add("hidden");
+      nextBtn.classList.remove("hidden");
+    });
+
+    nextBtn.addEventListener("click", () => {
+      currentQ++;
+      if (currentQ < quizData.length) {
+        loadQuestion();
+      } else {
+        questionEl.textContent = "Quiz Finished!";
+        optionsEl.innerHTML = "";
+        feedbackEl.textContent = "";
+        nextBtn.classList.add("hidden");
+        scoreEl.classList.remove("hidden");
+        scoreEl.textContent = `Your Score: ${score} / ${quizData.length}`;
+      }
+    });
+
+    loadQuestion();
+  </script>
+</body>
+</html>
